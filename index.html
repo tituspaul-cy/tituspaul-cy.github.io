@@ -130,6 +130,24 @@
       font-size: 11px;
       color: #a855f7;
     }
+    .hl-grid {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hl-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 16px;
+      line-height: 1.5;
+    }
+    .hl-key { color: #d8b4fe; }
+    .hl-val { color: #bbb; }
+    .hl-val a { color: #a855f7; }
+    @media (max-width: 520px) {
+      .hl-row { grid-template-columns: 1fr; gap: 2px; }
+    }
   </style>
 </head>
 
@@ -234,76 +252,18 @@
 
 <section>
   <h2>> homelab</h2>
-  <div class="terminal-line"><span class="prompt">$</span> ls ./homelab/</div>
-  <div class="terminal-line">
-    A self-funded, enterprise-grade homelab I design, build and run end to end — virtualisation, segmented networking, identity, self-hosted services, backups, and security monitoring. Updated as I ship each piece.
-  </div>
+  <div class="terminal-line"><span class="prompt">$</span> homelab --status</div>
+  <div class="terminal-line">My homelab, built and run solo. Updated as I ship.</div>
 
-  <div class="card" onclick="toggle(this)">
-    <div><span class="prompt">$</span> virtualisation --proxmox</div>
-    <div class="content">
-      <p>Two-node Proxmox VE setup on second-hand enterprise kit (an HP ProLiant Gen8 rack server + an always-on mini-tower), running 15+ VMs and LXC containers.</p>
-      <p>The rack server sleeps on a schedule and wakes on demand via a custom Discord ops bot (Wake-on-LAN) to cut noise and power draw, with the always-on node hosting everything that must stay up.</p>
-      <p><strong>Skills:</strong> Proxmox VE, KVM/LXC, VLAN-aware bridges, Wake-on-LAN automation, Linux administration.</p>
-    </div>
-  </div>
-
-  <div class="card" onclick="toggle(this)">
-    <div><span class="prompt">$</span> network_segmentation --pfsense --vlans</div>
-    <div class="content">
-      <p>Designed a segmented network with pfSense as firewall/router and a managed switch: separate VLANs for management, servers, experiments and security research, with inter-VLAN firewall rules to contain lateral movement.</p>
-      <p>Debugged real 802.1Q trunking issues end to end — hypervisor bridge → switch trunk → firewall — tracing by MAC rather than guessing.</p>
-      <p><strong>Skills:</strong> pfSense, 802.1Q VLANs, firewall rule design, inter-VLAN routing, managed switching.</p>
-    </div>
-  </div>
-
-  <div class="card" onclick="toggle(this)">
-    <div><span class="prompt">$</span> isolated_research_sandbox</div>
-    <div class="content">
-      <p>Built a fully isolated network segment for security research where all egress is forced through a VPN with a fail-closed kill switch, firewalled off from the home network entirely.</p>
-      <p>Hosts a hardened Linux research workstation, reachable only over RDP from a trusted admin host. Verified isolation and VPN-only egress before use.</p>
-      <p><strong>Skills:</strong> network isolation, policy-based routing, VPN kill-switch design, OPSEC.</p>
-    </div>
-  </div>
-
-  <div class="card" onclick="toggle(this)">
-    <div><span class="prompt">$</span> active_directory_lab</div>
-    <div class="content">
-      <p>Stood up a Windows Server Active Directory domain — OUs, Group Policy, delegated administration, a domain-joined workstation — as a sandbox for Windows identity and attack/defence practice.</p>
-      <p><strong>Skills:</strong> Active Directory DS, Group Policy, Windows Server, identity &amp; access, RBAC.</p>
-    </div>
-  </div>
-
-  <div class="card" onclick="toggle(this)">
-    <div><span class="prompt">$</span> self_hosted_services --internal-pki</div>
-    <div class="content">
-      <p>Self-hosted a password manager behind my own internal Certificate Authority (properly trusted TLS, no cert warnings), network-wide DNS + ad-blocking, uptime monitoring with alerting, and a Discord bot for remote operations.</p>
-      <p><strong>Skills:</strong> Docker, internal CA / PKI / TLS, DNS, self-hosting, monitoring &amp; alerting.</p>
-    </div>
-  </div>
-
-  <div class="card" onclick="toggle(this)">
-    <div><span class="prompt">$</span> backups_and_dr --3-2-1</div>
-    <div class="content">
-      <p>Nightly hypervisor backups plus encrypted, deduplicated off-site backups to cloud object storage — following the 3-2-1 rule with tested restores. Exploring immutable/hardened repositories for ransomware resilience.</p>
-      <p><strong>Skills:</strong> backup strategy, restic, encryption, object storage, disaster-recovery planning.</p>
-    </div>
-  </div>
-
-  <div class="card" onclick="toggle(this)">
-    <div><span class="prompt">$</span> soc_and_detection_engineering</div>
-    <div class="content">
-      <p>Run a Security Onion sensor for network and log analysis, and I'm building a purple-team cyber range: emulate an attack technique in an isolated lab, catch it in the SIEM, and write the detection for it.</p>
-      <p><strong>Skills:</strong> Security Onion, SIEM / Elastic, Suricata/Zeek, Sigma detections, MITRE ATT&amp;CK, blue-team.</p>
-    </div>
-  </div>
-
-  <div class="card" onclick="toggle(this)">
-    <div><span class="prompt">$</span> documentation_as_code</div>
-    <div class="content">
-      <p>The whole lab is documented in a Git-backed knowledge base (Obsidian + GitHub) — version-controlled and synced across machines, so every change, decision and lesson is captured rather than lost.</p>
-      <p><strong>Skills:</strong> Git, technical documentation, knowledge management.</p>
-    </div>
+  <div class="hl-grid">
+    <div class="hl-row"><span class="hl-key">proxmox</span><span class="hl-val">2 nodes, 15+ VMs</span></div>
+    <div class="hl-row"><span class="hl-key">pfsense + vlans</span><span class="hl-val">segmented network</span></div>
+    <div class="hl-row"><span class="hl-key">research vlan</span><span class="hl-val">vpn only, kill switch</span></div>
+    <div class="hl-row"><span class="hl-key">ad lab</span><span class="hl-val">windows domain</span></div>
+    <div class="hl-row"><span class="hl-key">security onion</span><span class="hl-val">siem / detection</span></div>
+    <div class="hl-row"><span class="hl-key">backups</span><span class="hl-val">3-2-1 offsite</span></div>
+    <div class="hl-row"><span class="hl-key">docs</span><span class="hl-val">git-backed knowledge base</span></div>
+    <div class="hl-row"><span class="hl-key">code</span><span class="hl-val"><a href="https://github.com/tituspaul-cy" target="_blank">nmap scanner, md5 cracker, pyrat &#8599;</a></span></div>
   </div>
 
 </section>
