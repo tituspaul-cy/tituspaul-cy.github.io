@@ -146,6 +146,15 @@
     .hl-val { font-family: 'Source Code Pro', monospace; font-size: 15px; }
     .hl-key { color: #d8b4fe; }
     .hl-val { color: #ccc; }
+    .hl-diagram {
+      margin-top: 14px;
+      background: #0d0d1a;
+      border: 1px solid #4b0082;
+      border-radius: 6px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .hl-diagram svg { width: 100%; min-width: 720px; height: auto; display: block; }
     @media (max-width: 520px) {
       .hl-row { grid-template-columns: 1fr; gap: 2px; }
     }
@@ -257,13 +266,133 @@
   <div class="terminal-line">My homelab, built and run solo. Updated as I ship.</div>
 
   <div class="hl-grid">
-    <div class="hl-row"><span class="hl-key">proxmox</span><span class="hl-val">2 nodes, 15+ VMs</span></div>
-    <div class="hl-row"><span class="hl-key">pfsense + vlans</span><span class="hl-val">segmented network</span></div>
-    <div class="hl-row"><span class="hl-key">research vlan</span><span class="hl-val">vpn only, kill switch</span></div>
-    <div class="hl-row"><span class="hl-key">ad lab</span><span class="hl-val">windows domain</span></div>
-    <div class="hl-row"><span class="hl-key">security onion</span><span class="hl-val">siem / detection</span></div>
-    <div class="hl-row"><span class="hl-key">backups</span><span class="hl-val">3-2-1 offsite</span></div>
-    <div class="hl-row"><span class="hl-key">docs</span><span class="hl-val">git-backed knowledge base</span></div>
+    <div class="hl-row"><span class="hl-key">proxmox</span><span class="hl-val">2 standalone nodes, 13 VMs + containers</span></div>
+    <div class="hl-row"><span class="hl-key">pfsense + vlans</span><span class="hl-val">4 vlans: mgmt / servers / lab / research</span></div>
+    <div class="hl-row"><span class="hl-key">research vlan</span><span class="hl-val">mullvad-only egress, fails closed</span></div>
+    <div class="hl-row"><span class="hl-key">ad lab</span><span class="hl-val">windows domain, dc + joined client</span></div>
+    <div class="hl-row"><span class="hl-key">security onion</span><span class="hl-val">ids / siem, run on demand</span></div>
+    <div class="hl-row"><span class="hl-key">dns + monitoring</span><span class="hl-val">pi-hole, uptime kuma &rarr; discord</span></div>
+    <div class="hl-row"><span class="hl-key">remote access</span><span class="hl-val">tailscale, wake-on-lan bot</span></div>
+    <div class="hl-row"><span class="hl-key">backups</span><span class="hl-val">nightly snapshots + restic &rarr; b2 offsite</span></div>
+    <div class="hl-row"><span class="hl-key">docs</span><span class="hl-val">obsidian knowledge base</span></div>
+  </div>
+
+  <div class="terminal-line" style="margin-top:34px;"><span class="prompt">$</span> homelab --topology</div>
+  <div class="hl-diagram">
+<svg role="img" aria-label="Homelab network topology diagram" viewBox="0 0 900 800" xmlns="http://www.w3.org/2000/svg" font-family="Source Code Pro, monospace">
+  <defs>
+    <marker id="tp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7e22ce"/>
+    </marker>
+    <style>
+      .tp-box{fill:#111122;stroke:#4b0082;stroke-width:1.5}
+      .tp-boxhi{fill:#151530;stroke:#7e22ce;stroke-width:1.5}
+      .tp-t{fill:#c084fc;font-size:15px;font-weight:700}
+      .tp-s{fill:#888888;font-size:12px}
+      .tp-i{fill:#cccccc;font-size:12.5px}
+      .tp-v{fill:#c084fc;font-size:11px}
+      .tp-ln{stroke:#6b21a8;stroke-width:1.6;fill:none}
+      .tp-vl{stroke:#c084fc;stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+      .tp-lbl{fill:#888888;font-size:11px}
+    </style>
+  </defs>
+
+  <!-- internet -->
+  <rect class="tp-box" x="360" y="14" width="180" height="44" rx="8"/>
+  <text class="tp-t" x="450" y="42" text-anchor="middle">internet</text>
+
+  <!-- isp router -->
+  <line class="tp-ln" x1="450" y1="58" x2="450" y2="96" marker-end="url(#tp-arr)"/>
+  <rect class="tp-box" x="300" y="98" width="300" height="58" rx="8"/>
+  <text class="tp-t" x="450" y="122" text-anchor="middle">isp router</text>
+  <text class="tp-s" x="450" y="142" text-anchor="middle">home lan · 192.168.1.0/24 · flat</text>
+
+  <!-- switch -->
+  <line class="tp-ln" x1="450" y1="156" x2="450" y2="194" marker-end="url(#tp-arr)"/>
+  <rect class="tp-box" x="280" y="196" width="340" height="58" rx="8"/>
+  <text class="tp-t" x="450" y="220" text-anchor="middle">unifi us-24 switch</text>
+  <text class="tp-s" x="450" y="240" text-anchor="middle">802.1q tagged trunks to both nodes</text>
+
+  <!-- switch to nodes -->
+  <path class="tp-ln" d="M330 254 V284 H175 V306" marker-end="url(#tp-arr)"/>
+  <path class="tp-ln" d="M450 254 V306" marker-end="url(#tp-arr)"/>
+  <path class="tp-ln" d="M570 254 V284 H775 V306" marker-end="url(#tp-arr)"/>
+
+  <!-- hv02 -->
+  <rect class="tp-boxhi" x="20" y="308" width="310" height="210" rx="8"/>
+  <text class="tp-t" x="36" y="334">hv02 · pro tower</text>
+  <text class="tp-s" x="36" y="353">proxmox · always on</text>
+  <text class="tp-i" x="36" y="384">▸ pfsense — firewall + vlan router</text>
+  <text class="tp-i" x="36" y="408">▸ pi-hole — dns + .home names</text>
+  <text class="tp-i" x="36" y="432">▸ uptime kuma — alerts to discord</text>
+  <text class="tp-i" x="36" y="456">▸ discord bot — /wake, /status</text>
+  <text class="tp-s" x="36" y="490">nightly backups to separate ssd</text>
+
+  <!-- hv01 -->
+  <rect class="tp-box" x="350" y="308" width="330" height="210" rx="8"/>
+  <text class="tp-t" x="366" y="334">hv01 · dl360p gen8</text>
+  <text class="tp-s" x="366" y="353">proxmox · sleeps nightly, woken by wol</text>
+  <text class="tp-i" x="366" y="382">▸ file server + immich</text><text class="tp-v" x="664" y="382" text-anchor="end">lan</text>
+  <text class="tp-i" x="366" y="402">▸ apps — vaultwarden, unifi</text><text class="tp-v" x="664" y="402" text-anchor="end">lan</text>
+  <text class="tp-i" x="366" y="422">▸ security onion (on demand)</text><text class="tp-v" x="664" y="422" text-anchor="end">lan</text>
+  <text class="tp-i" x="366" y="442">▸ ad lab — dc + client</text><text class="tp-v" x="664" y="442" text-anchor="end">v20</text>
+  <text class="tp-i" x="366" y="462">▸ ansible control</text><text class="tp-v" x="664" y="462" text-anchor="end">v20</text>
+  <text class="tp-i" x="366" y="482">▸ game servers</text><text class="tp-v" x="664" y="482" text-anchor="end">v30</text>
+  <text class="tp-i" x="366" y="502">▸ research box</text><text class="tp-v" x="664" y="502" text-anchor="end">v40</text>
+
+  <!-- AP -->
+  <rect class="tp-box" x="700" y="308" width="180" height="140" rx="8"/>
+  <text class="tp-t" x="716" y="334">unifi ap</text>
+  <text class="tp-s" x="716" y="353">ac long-range</text>
+  <text class="tp-i" x="716" y="384">▸ mgmt ssid</text><text class="tp-v" x="866" y="384" text-anchor="end">v10</text>
+  <text class="tp-i" x="716" y="408">▸ guest ssid</text><text class="tp-v" x="866" y="408" text-anchor="end">v30</text>
+  <text class="tp-i" x="716" y="432">▸ iot ssid</text><text class="tp-v" x="866" y="432" text-anchor="end">v30</text>
+
+  <!-- pfsense to vlan bus -->
+  <path class="tp-vl" d="M175 518 V566"/>
+  <path class="tp-vl" d="M115 566 H785"/>
+  <text class="tp-lbl" x="190" y="550">pfsense is the gateway + firewall for every vlan</text>
+  <path class="tp-vl" d="M115 566 V590" marker-end="url(#tp-arr)"/>
+  <path class="tp-vl" d="M335 566 V590" marker-end="url(#tp-arr)"/>
+  <path class="tp-vl" d="M565 566 V590" marker-end="url(#tp-arr)"/>
+  <path class="tp-vl" d="M785 566 V590" marker-end="url(#tp-arr)"/>
+
+  <!-- vlans -->
+  <rect class="tp-box" x="20" y="592" width="190" height="78" rx="8"/>
+  <text class="tp-t" x="36" y="617">vlan 10</text>
+  <text class="tp-i" x="36" y="638">management</text>
+  <text class="tp-s" x="36" y="657">10.0.10.0/24</text>
+
+  <rect class="tp-box" x="240" y="592" width="190" height="78" rx="8"/>
+  <text class="tp-t" x="256" y="617">vlan 20</text>
+  <text class="tp-i" x="256" y="638">servers · ad lab</text>
+  <text class="tp-s" x="256" y="657">10.0.20.0/24</text>
+
+  <rect class="tp-box" x="470" y="592" width="190" height="78" rx="8"/>
+  <text class="tp-t" x="486" y="617">vlan 30</text>
+  <text class="tp-i" x="486" y="638">experiments · iot</text>
+  <text class="tp-s" x="486" y="657">10.0.30.0/24</text>
+
+  <rect class="tp-boxhi" x="690" y="592" width="190" height="78" rx="8"/>
+  <text class="tp-t" x="706" y="617">vlan 40</text>
+  <text class="tp-i" x="706" y="638">research</text>
+  <text class="tp-s" x="706" y="657">10.0.40.0/24</text>
+
+  <!-- rules + mullvad -->
+  <text class="tp-lbl" x="20" y="700">servers + lab blocked from mgmt · research blocked from all private ranges</text>
+  <path class="tp-vl" d="M785 670 V716" marker-end="url(#tp-arr)"/>
+  <rect class="tp-boxhi" x="660" y="718" width="220" height="58" rx="8"/>
+  <text class="tp-t" x="770" y="742" text-anchor="middle">mullvad wireguard</text>
+  <text class="tp-s" x="770" y="762" text-anchor="middle">only way out · kill switch</text>
+
+  <!-- legend -->
+  <line class="tp-ln" x1="20" y1="736" x2="56" y2="736"/>
+  <text class="tp-lbl" x="64" y="740">physical / untagged</text>
+  <line class="tp-vl" x1="20" y1="760" x2="56" y2="760"/>
+  <text class="tp-lbl" x="64" y="764">vlan traffic via pfsense</text>
+  <text class="tp-lbl" x="300" y="740">+ tailscale overlay on every node</text>
+  <text class="tp-lbl" x="300" y="764">+ restic offsite to backblaze b2</text>
+</svg>
   </div>
 
 </section>
