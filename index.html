@@ -31,7 +31,8 @@
     color:var(--text);
     font-family:'JetBrains Mono',ui-monospace,monospace;
     font-weight:400;
-    line-height:1.65;
+    font-size:16.5px;
+    line-height:1.7;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
@@ -52,7 +53,7 @@
     mask-image:radial-gradient(circle at 50% 0%,#000,transparent 70%);
   }
   a{color:var(--purple-bright);text-decoration:none}
-  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
   /* ---------- nav ---------- */
   nav{
@@ -61,7 +62,7 @@
     background:rgba(8,8,12,.72);
     border-bottom:1px solid var(--line);
   }
-  .nav-inner{max-width:860px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+  .nav-inner{max-width:1080px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:14px}
   .dots{display:flex;gap:7px}
   .dots i{width:11px;height:11px;border-radius:50%;display:block}
   .dots i:nth-child(1){background:#ff5f57}
@@ -106,7 +107,7 @@
     h1,.role,.bio,.cta,.reveal{opacity:1!important;transform:none!important}
   }
   .role{margin-top:16px;font-size:clamp(16px,3vw,20px);color:var(--text);font-weight:500}
-  .bio{margin-top:20px;color:var(--muted);max-width:620px;font-size:15px}
+  .bio{margin-top:20px;color:var(--muted);max-width:680px;font-size:17px}
   .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
   .btn{
     display:inline-flex;align-items:center;gap:8px;
@@ -118,10 +119,10 @@
   .btn.primary:hover{box-shadow:0 10px 34px -10px var(--purple)}
 
   /* ---------- section frame ---------- */
-  section{padding:46px 0;border-top:1px solid var(--line)}
+  section{padding:62px 0;border-top:1px solid var(--line)}
   .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:28px}
   .sec-head .pr{color:var(--green);font-weight:700}
-  .sec-head h2{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.3px}
+  .sec-head h2{font-size:25px;font-weight:700;color:#fff;letter-spacing:-.3px}
   .sec-head .hint{margin-left:auto;color:var(--faint);font-size:12px}
 
   /* reveal */
@@ -130,7 +131,7 @@
 
   /* ---------- about chips ---------- */
   .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
-  .chip{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:6px 12px;border-radius:20px}
+  .chip{font-size:13.5px;color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:20px}
   .chip b{color:var(--purple-bright);font-weight:500}
 
   /* ---------- timeline ---------- */
@@ -140,9 +141,9 @@
   .job:last-child{padding-bottom:0}
   .job::before{content:"";position:absolute;left:-24px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--purple)}
   .job .when{color:var(--green);font-size:12px;font-weight:500}
-  .job h3{font-size:15.5px;font-weight:700;color:#fff;margin:3px 0 8px}
+  .job h3{font-size:17px;font-weight:700;color:#fff;margin:3px 0 8px}
   .job ul{list-style:none;display:flex;flex-direction:column;gap:5px}
-  .job li{color:var(--muted);font-size:14px;padding-left:16px;position:relative}
+  .job li{color:var(--muted);font-size:15px;padding-left:16px;position:relative}
   .job li::before{content:"▸";position:absolute;left:0;color:var(--purple-dim)}
 
   /* ---------- project cards ---------- */
@@ -162,10 +163,10 @@
     -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .2s}
   .card:hover{transform:translateY(-3px);border-color:transparent}
   .card:hover::after{opacity:1}
-  .card .fname{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff;font-size:14.5px}
+  .card .fname{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff;font-size:16px}
   .card .fname .ext{color:var(--faint);font-weight:400}
   .card .tag{color:var(--green);font-size:11px;font-weight:500;margin-bottom:10px;display:block}
-  .card p{color:var(--muted);font-size:13.5px;margin-top:6px}
+  .card p{color:var(--muted);font-size:14.5px;margin-top:6px}
   .card .go{margin-top:14px;font-size:12.5px;font-weight:500;color:var(--purple-bright);display:inline-flex;align-items:center;gap:6px}
 
   /* ---------- homelab terminal ---------- */
@@ -178,9 +179,9 @@
   .term-cmd .pr{color:var(--green);font-weight:700;margin-right:8px}
   .term-sub{color:var(--faint);font-size:13px;margin-bottom:18px}
   .hl-grid{display:flex;flex-direction:column;gap:11px}
-  .hl-row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline}
-  .hl-key{color:var(--purple-bright);font-size:13px;font-weight:500}
-  .hl-val{color:var(--text);font-size:13.5px}
+  .hl-row{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:baseline}
+  .hl-key{color:var(--purple-bright);font-size:14px;font-weight:500}
+  .hl-val{color:var(--text);font-size:14.5px}
   .hl-val .mut{color:var(--muted)}
   @media(max-width:520px){.hl-row{grid-template-columns:1fr;gap:1px}.hl-val{margin-bottom:4px}}
   .term-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
@@ -197,9 +198,9 @@
   .cert:hover{border-color:var(--line2);transform:translateY(-3px)}
   .cert img{width:100%;height:150px;object-fit:contain;background:#0b0b14;padding:14px;border-bottom:1px solid var(--line)}
   .cert .cb{padding:14px}
-  .cert .ct{color:#fff;font-size:13.5px;font-weight:700}
+  .cert .ct{color:#fff;font-size:15px;font-weight:700}
   .cert .cm{color:var(--green);font-size:11px;font-weight:500;margin:4px 0 8px}
-  .cert .cd{color:var(--muted);font-size:12.5px}
+  .cert .cd{color:var(--muted);font-size:13.5px}
   .cert .cl{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:500}
 
   /* ---------- contact ---------- */
@@ -243,7 +244,7 @@
 
   <section id="about" class="reveal">
     <div class="sec-head"><span class="pr">$</span><h2>about_me</h2><span class="hint">cat about.txt</span></div>
-    <p style="color:var(--muted);font-size:15px;max-width:640px">
+    <p style="color:var(--muted);font-size:17px;max-width:720px">
       I'm Titus, 20. I got into IT at 16 and have worked in it since, through two placements and now an apprenticeship.
       Outside work I run a home lab, build small security tools and write up what I learn. Most of this site comes out of that.
     </p>
