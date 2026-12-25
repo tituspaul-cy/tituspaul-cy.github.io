@@ -333,15 +333,14 @@
         <div class="term-cmd"><span class="pr">$</span>homelab --status</div>
         <div class="term-sub">My homelab, built and run solo. Updated as I ship.</div>
         <div class="hl-grid">
-          <div class="hl-row"><span class="hl-key">proxmox</span><span class="hl-val">2 standalone nodes, 13 VMs + containers</span></div>
+          <div class="hl-row"><span class="hl-key">proxmox</span><span class="hl-val">3-node cluster, 15 VMs + containers</span></div>
           <div class="hl-row"><span class="hl-key">pfsense + vlans</span><span class="hl-val">4 vlans: mgmt / servers / lab / research</span></div>
           <div class="hl-row"><span class="hl-key">research vlan</span><span class="hl-val">mullvad-only egress, fails closed</span></div>
           <div class="hl-row"><span class="hl-key">ad lab</span><span class="hl-val">windows domain, dc + joined client</span></div>
           <div class="hl-row"><span class="hl-key">security onion</span><span class="hl-val">ids / siem, run on demand</span></div>
           <div class="hl-row"><span class="hl-key">dns + monitoring</span><span class="hl-val">pi-hole, uptime kuma <span class="mut">→ discord</span></span></div>
           <div class="hl-row"><span class="hl-key">remote access</span><span class="hl-val">tailscale, wake-on-lan bot</span></div>
-          <div class="hl-row"><span class="hl-key">backups</span><span class="hl-val">nightly snapshots + restic <span class="mut">→ b2 offsite</span></span></div>
-          <div class="hl-row"><span class="hl-key">docs</span><span class="hl-val">obsidian knowledge base</span></div>
+          <div class="hl-row"><span class="hl-key">backups</span><span class="hl-val">proxmox + veeam, restic <span class="mut">→ b2 offsite</span></span></div>
         </div>
         <div class="term-foot">$ homelab --topology<span class="blink"> _</span></div>
       </div>
@@ -379,12 +378,14 @@
   <line class="tp-ln" x1="450" y1="156" x2="450" y2="194" marker-end="url(#tp-arr)"/>
   <rect class="tp-box" x="280" y="196" width="340" height="58" rx="8"/>
   <text class="tp-t" x="450" y="220" text-anchor="middle">unifi us-24 switch</text>
-  <text class="tp-s" x="450" y="240" text-anchor="middle">802.1q tagged trunks to both nodes</text>
+  <text class="tp-s" x="450" y="240" text-anchor="middle">802.1q tagged trunks to hv01 + hv02</text>
 
   <!-- switch to nodes -->
   <path class="tp-ln" d="M330 254 V284 H175 V306" marker-end="url(#tp-arr)"/>
   <path class="tp-ln" d="M450 254 V306" marker-end="url(#tp-arr)"/>
   <path class="tp-ln" d="M570 254 V284 H775 V306" marker-end="url(#tp-arr)"/>
+
+  <path class="tp-ln" d="M690 284 V489 H698" marker-end="url(#tp-arr)"/>
 
   <!-- hv02 -->
   <rect class="tp-boxhi" x="20" y="308" width="310" height="210" rx="8"/>
@@ -400,13 +401,14 @@
   <rect class="tp-box" x="350" y="308" width="330" height="210" rx="8"/>
   <text class="tp-t" x="366" y="334">hv01 · dl360p gen8</text>
   <text class="tp-s" x="366" y="353">proxmox · sleeps nightly, woken by wol</text>
-  <text class="tp-i" x="366" y="382">▸ file server + immich</text><text class="tp-v" x="664" y="382" text-anchor="end">lan</text>
-  <text class="tp-i" x="366" y="402">▸ apps: vaultwarden, unifi</text><text class="tp-v" x="664" y="402" text-anchor="end">lan</text>
-  <text class="tp-i" x="366" y="422">▸ security onion (on demand)</text><text class="tp-v" x="664" y="422" text-anchor="end">lan</text>
-  <text class="tp-i" x="366" y="442">▸ ad lab: dc + client</text><text class="tp-v" x="664" y="442" text-anchor="end">v20</text>
-  <text class="tp-i" x="366" y="462">▸ ansible control</text><text class="tp-v" x="664" y="462" text-anchor="end">v20</text>
-  <text class="tp-i" x="366" y="482">▸ game servers</text><text class="tp-v" x="664" y="482" text-anchor="end">v30</text>
-  <text class="tp-i" x="366" y="502">▸ research box</text><text class="tp-v" x="664" y="502" text-anchor="end">v40</text>
+  <text class="tp-i" x="366" y="380">▸ file server + immich</text><text class="tp-v" x="664" y="380" text-anchor="end">lan</text>
+  <text class="tp-i" x="366" y="398">▸ apps: vaultwarden, unifi</text><text class="tp-v" x="664" y="398" text-anchor="end">lan</text>
+  <text class="tp-i" x="366" y="416">▸ security onion (on demand)</text><text class="tp-v" x="664" y="416" text-anchor="end">lan</text>
+  <text class="tp-i" x="366" y="434">▸ ad lab: dc + client</text><text class="tp-v" x="664" y="434" text-anchor="end">v20</text>
+  <text class="tp-i" x="366" y="452">▸ ansible control</text><text class="tp-v" x="664" y="452" text-anchor="end">v20</text>
+  <text class="tp-i" x="366" y="470">▸ game servers</text><text class="tp-v" x="664" y="470" text-anchor="end">v30</text>
+  <text class="tp-i" x="366" y="488">▸ research box</text><text class="tp-v" x="664" y="488" text-anchor="end">v40</text>
+  <text class="tp-i" x="366" y="506">▸ veeam backup server</text><text class="tp-v" x="664" y="506" text-anchor="end">v10</text>
 
   <!-- AP -->
   <rect class="tp-box" x="700" y="308" width="180" height="140" rx="8"/>
@@ -415,6 +417,11 @@
   <text class="tp-i" x="716" y="384">▸ mgmt ssid</text><text class="tp-v" x="866" y="384" text-anchor="end">v10</text>
   <text class="tp-i" x="716" y="408">▸ guest ssid</text><text class="tp-v" x="866" y="408" text-anchor="end">v30</text>
   <text class="tp-i" x="716" y="432">▸ iot ssid</text><text class="tp-v" x="866" y="432" text-anchor="end">v30</text>
+
+  <!-- hv03 -->
+  <rect class="tp-boxhi" x="700" y="460" width="180" height="58" rx="8"/>
+  <text class="tp-t" x="716" y="484">hv03 · optiplex</text>
+  <text class="tp-s" x="716" y="503">proxmox · always on</text>
 
   <!-- pfsense to vlan bus -->
   <path class="tp-vl" d="M175 518 V566"/>
@@ -458,7 +465,7 @@
   <text class="tp-lbl" x="64" y="740">physical / untagged</text>
   <line class="tp-vl" x1="20" y1="760" x2="56" y2="760"/>
   <text class="tp-lbl" x="64" y="764">vlan traffic via pfsense</text>
-  <text class="tp-lbl" x="300" y="740">+ tailscale overlay on every node</text>
+  <text class="tp-lbl" x="300" y="740">+ tailscale for remote access</text>
   <text class="tp-lbl" x="300" y="764">+ restic offsite to backblaze b2</text>
 </svg>
     </div>
